@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Hiring Blueprint & Exam Pattern | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .round-step {
+      display: flex;
+      gap: 1.5rem;
+      position: relative;
+      padding-bottom: 2rem;
+    }
+    .round-step:last-child {
+      padding-bottom: 0;
+    }
+    .round-step::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 40px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-color);
+    }
+    .round-step:last-child::before {
+      display: none;
+    }
+    .round-bubble {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link active">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Company Header Banner -->
+  <div style="background: white; border-bottom: 1px solid var(--border-color); padding: 3rem 0;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+          <img id="companyLogo" src="" alt="" style="width: 80px; height: 80px; border-radius: var(--radius-lg); object-fit: cover; border: 1px solid var(--border-color);">
+          <div>
+            <h1 id="companyName" style="font-size: 2.2rem; margin-bottom: 0.25rem;">Loading company...</h1>
+            <p id="companyMeta" style="color: var(--text-muted); font-size: 1rem;"></p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <a id="companyWebsiteLink" href="#" target="_blank" class="btn btn-secondary btn-sm">
+            <i class="fas fa-globe"></i> Website
+          </a>
+          <a id="companyCareersLink" href="#" target="_blank" class="btn btn-secondary btn-sm">
+            <i class="fas fa-external-link-alt"></i> Careers
+          </a>
+          <a id="prepareCompanyBtn" href="#" class="btn btn-primary">
+            <i class="fas fa-graduation-cap"></i> Prepare for this Company
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+    <!-- Company Overview -->
+    <div class="card" style="margin-bottom: 2.5rem;">
+      <h3 style="margin-bottom: 0.75rem;"><i class="fas fa-info-circle" style="color: var(--primary);"></i> About the Company</h3>
+      <p id="companyDescription" style="line-height: 1.8; color: var(--text-main); font-size: 1rem;"></p>
+    </div>
+
+    <!-- 1. Hiring Process Pipeline -->
+    <div class="card" style="margin-bottom: 2.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h3><i class="fas fa-sitemap" style="color: var(--primary);"></i> Step-by-Step Recruitment Process</h3>
+        <span class="badge badge-info" id="roundsCountBadge">4 Rounds</span>
+      </div>
+      <div id="hiringRoundsContainer">
+        <!-- Rendered by company-details.js -->
+      </div>
+    </div>
+
+    <!-- 2. Exam Pattern Table -->
+    <div class="card" style="margin-bottom: 2.5rem;">
+      <h3 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list" style="color: var(--primary);"></i> Official Exam Pattern Breakdown</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Section-wise question distribution, timing limits, marks, and negative marking rules.</p>
+      
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Section Name</th>
+              <th>Question Count</th>
+              <th>Duration (Mins)</th>
+              <th>Total Marks</th>
+              <th>Negative Marking</th>
+              <th>Difficulty</th>
+            </tr>
+          </thead>
+          <tbody id="examPatternTableBody">
+            <!-- Rendered by company-details.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Syllabus Checklist & 4. Eligibility Criteria -->
+    <div class="grid-2">
+      <!-- Syllabus Checklist -->
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;"><i class="fas fa-book-open" style="color: var(--primary);"></i> Key Assessment Syllabus</h3>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;" id="syllabusList">
+          <li style="display: flex; gap: 0.75rem; align-items: center;">
+            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+            <div>
+              <strong>Quantitative Aptitude:</strong> Time & Work, Speed Distance, Numbers, Percentages, P&L.
+            </div>
+          </li>
+          <li style="display: flex; gap: 0.75rem; align-items: center;">
+            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+            <div>
+              <strong>Reasoning Ability:</strong> Data Interpretation, Syllogisms, Seating Arrangement, Blood Relations.
+            </div>
+          </li>
+          <li style="display: flex; gap: 0.75rem; align-items: center;">
+            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+            <div>
+              <strong>Verbal & English:</strong> Error Spotting, Reading Comprehension, Sentence Completion.
+            </div>
+          </li>
+          <li style="display: flex; gap: 0.75rem; align-items: center;">
+            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+            <div>
+              <strong>Programming & Pseudo-Code:</strong> Core Java, C++, Loop Logic, Recursion, Time Complexity.
+            </div>
+          </li>
+          <li style="display: flex; gap: 0.75rem; align-items: center;">
+            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+            <div>
+              <strong>Technical Core:</strong> DBMS & SQL Queries, Operating System Threads & Deadlocks, Networks.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Eligibility Criteria -->
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;"><i class="fas fa-user-check" style="color: var(--primary);"></i> Eligibility & Academic Criteria</h3>
+        <div id="eligibilityDetailsContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+          <!-- Rendered by company-details.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/company-details.js"></script>
+</body>
+</html>
+

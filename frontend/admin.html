@@ -1,0 +1,500 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Center | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 72px);
+    }
+    .admin-sidebar {
+      background: var(--bg-dark);
+      color: #94a3b8;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      color: #cbd5e1;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+    .admin-nav-item:hover, .admin-nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .admin-nav-item.active {
+      background: var(--primary);
+      color: white;
+    }
+    .admin-content {
+      padding: 2.5rem;
+      background: var(--bg-main);
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+        <span class="badge badge-primary" style="margin-left: 0.5rem;">ADMIN</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Main Portal</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div style="padding: 0.5rem 1rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 0.5rem;">
+        <h4 style="color: white; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Admin Console</h4>
+      </div>
+
+      <button class="admin-nav-item active" data-tab="overview">
+        <i class="fas fa-chart-pie"></i> Overview Stats
+      </button>
+      <button class="admin-nav-item" data-tab="jobs">
+        <i class="fas fa-briefcase"></i> Manage Jobs
+      </button>
+      <button class="admin-nav-item" data-tab="companies">
+        <i class="fas fa-building"></i> Manage Companies
+      </button>
+      <button class="admin-nav-item" data-tab="dsa">
+        <i class="fas fa-code"></i> Manage DSA Sheet
+      </button>
+      <button class="admin-nav-item" data-tab="questions">
+        <i class="fas fa-question-circle"></i> Practice MCQs
+      </button>
+      <button class="admin-nav-item" data-tab="notes">
+        <i class="fas fa-book-open"></i> Revision Notes
+      </button>
+      <button class="admin-nav-item" data-tab="applications">
+        <i class="fas fa-file-signature"></i> Student Applications
+      </button>
+      <button class="admin-nav-item" data-tab="users">
+        <i class="fas fa-users"></i> Registered Users
+      </button>
+    </aside>
+
+    <!-- Content Workspace -->
+    <main class="admin-content">
+      <!-- 1. OVERVIEW STATS TAB -->
+      <div id="tab-overview" class="tab-content active">
+        <h2 style="margin-bottom: 1.5rem;">Platform Operations Overview</h2>
+        <div class="grid-4" id="adminMetricsGrid" style="margin-bottom: 2.5rem;">
+          <!-- Loaded by admin.js -->
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-info-circle" style="color: var(--primary);"></i> Admin System Status</h3>
+            <p style="margin-bottom: 0.5rem;"><strong>Database Engine:</strong> <span class="badge badge-success">MySQL 8.0 Connected</span></p>
+            <p style="margin-bottom: 0.5rem;"><strong>Backend Layer:</strong> Java 25 Native HTTP Server</p>
+            <p style="margin-bottom: 0.5rem;"><strong>Architecture:</strong> Controller -> Service -> Repository (DAO) -> Database</p>
+            <p style="margin-bottom: 0.5rem;"><strong>Frontend:</strong> HTML5, CSS3, Vanilla JavaScript (Single-Port Hosting)</p>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-bolt" style="color: var(--warning);"></i> Quick Management Actions</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <button class="btn btn-primary btn-sm" onclick="switchAdminTab('jobs'); openModal('addJobModal');">
+                <i class="fas fa-plus"></i> Post New Campus Job Opening
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="switchAdminTab('dsa'); openModal('addDsaModal');">
+                <i class="fas fa-plus"></i> Add New DSA Problem
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="switchAdminTab('companies'); openModal('addCompanyModal');">
+                <i class="fas fa-plus"></i> Add New Company Profile
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MANAGE JOBS TAB -->
+      <div id="tab-jobs" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2>Job Postings & Campus Drives</h2>
+          <button class="btn btn-primary" onclick="openModal('addJobModal')">
+            <i class="fas fa-plus"></i> Post New Job
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Salary</th>
+                <th>Batch</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminJobsTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. MANAGE COMPANIES TAB -->
+      <div id="tab-companies" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2>Recruiting Company Profiles</h2>
+          <button class="btn btn-primary" onclick="openModal('addCompanyModal')">
+            <i class="fas fa-plus"></i> Add Company Profile
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Logo</th>
+                <th>Company Name</th>
+                <th>Industry</th>
+                <th>Headquarters</th>
+                <th>Active Jobs</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminCompaniesTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. MANAGE DSA PROBLEMS TAB -->
+      <div id="tab-dsa" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2>DSA Problem Sheet</h2>
+          <button class="btn btn-primary" onclick="openModal('addDsaModal')">
+            <i class="fas fa-plus"></i> Add DSA Problem
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Problem Title</th>
+                <th>Topic</th>
+                <th>Difficulty</th>
+                <th>Company Tags</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminDsaTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. MANAGE PRACTICE QUESTIONS TAB -->
+      <div id="tab-questions" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2>Assessment MCQs</h2>
+          <button class="btn btn-primary" onclick="openModal('addQuestionModal')">
+            <i class="fas fa-plus"></i> Add Question
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Category</th>
+                <th>Topic</th>
+                <th>Difficulty</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminQuestionsTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. MANAGE REVISION NOTES TAB -->
+      <div id="tab-notes" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2>Placement Revision Notes</h2>
+          <button class="btn btn-primary" onclick="openModal('addNoteModal')">
+            <i class="fas fa-plus"></i> Create Revision Note
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Topic Name</th>
+                <th>Category</th>
+                <th>Summary Snippet</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminNotesTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7. STUDENT APPLICATIONS TAB -->
+      <div id="tab-applications" class="tab-content">
+        <h2 style="margin-bottom: 1.5rem;">All Submitted Student Applications</h2>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Candidate Name</th>
+                <th>College</th>
+                <th>Job Applied</th>
+                <th>Applied Date</th>
+                <th>Resume</th>
+                <th>Status Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminAppsTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 8. REGISTERED USERS TAB -->
+      <div id="tab-users" class="tab-content">
+        <h2 style="margin-bottom: 1.5rem;">Registered Student & Admin Directory</h2>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>College / Dept</th>
+                <th>Role</th>
+                <th>Joined Date</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS FOR ADMIN CRUD -->
+
+  <!-- Add Job Modal -->
+  <div class="modal-overlay" id="addJobModal">
+    <div class="modal-dialog lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Post New Job Opening</h3>
+        <button class="modal-close" onclick="closeModal('addJobModal')">&times;</button>
+      </div>
+      <form id="addJobForm">
+        <div class="modal-body">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Job Title *</label>
+              <input type="text" id="jobTitleInput" class="form-control" required placeholder="e.g. SDE-1 / Graduate Trainee">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Name *</label>
+              <input type="text" id="jobCompanyInput" class="form-control" required placeholder="e.g. Google / Microsoft / TCS">
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <input type="text" id="jobLocationInput" class="form-control" required placeholder="e.g. Bengaluru, India">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Work Mode</label>
+              <select id="jobWorkModeInput" class="form-control">
+                <option value="In-Office">In-Office</option>
+                <option value="Hybrid" selected>Hybrid</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Job Type</label>
+              <select id="jobTypeInput" class="form-control">
+                <option value="Full-Time" selected>Full-Time</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label">Salary Package</label>
+              <input type="text" id="jobSalaryInput" class="form-control" required placeholder="e.g. INR 8.0 - 10.5 LPA">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Experience Required</label>
+              <input type="text" id="jobExpInput" class="form-control" required placeholder="e.g. 0 - 1 Years">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Eligible Batch</label>
+              <input type="text" id="jobBatchInput" class="form-control" required placeholder="e.g. 2025 / 2026 Batch">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Required Skills (Comma separated)</label>
+            <input type="text" id="jobSkillsInput" class="form-control" placeholder="e.g. Java, Spring Boot, MySQL, DSA">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Job Description</label>
+            <textarea id="jobDescInput" class="form-control" rows="3" required placeholder="Detailed job summary..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addJobModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Company Modal -->
+  <div class="modal-overlay" id="addCompanyModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Company Profile</h3>
+        <button class="modal-close" onclick="closeModal('addCompanyModal')">&times;</button>
+      </div>
+      <form id="addCompanyForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Company Name *</label>
+            <input type="text" id="compNameInput" class="form-control" required placeholder="e.g. Adobe / Amazon">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Industry *</label>
+            <input type="text" id="compIndustryInput" class="form-control" required placeholder="e.g. Cloud & Software">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Logo Image URL</label>
+            <input type="url" id="compLogoInput" class="form-control" placeholder="https://images.unsplash.com/...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Website</label>
+            <input type="url" id="compWebInput" class="form-control" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="compDescInput" class="form-control" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addCompanyModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add DSA Problem Modal -->
+  <div class="modal-overlay" id="addDsaModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Add DSA Sheet Problem</h3>
+        <button class="modal-close" onclick="closeModal('addDsaModal')">&times;</button>
+      </div>
+      <form id="addDsaForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Problem Title *</label>
+            <input type="text" id="dsaTitleInput" class="form-control" required placeholder="e.g. Trapping Rain Water">
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Topic</label>
+              <select id="dsaTopicSelect" class="form-control">
+                <option value="1">Arrays</option>
+                <option value="2">Strings</option>
+                <option value="3">Searching</option>
+                <option value="5">Two Pointer</option>
+                <option value="6">Sliding Window</option>
+                <option value="8">Linked List</option>
+                <option value="9">Stack</option>
+                <option value="13">Trees</option>
+                <option value="18">Dynamic Programming</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select id="dsaDiffSelect" class="form-control">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company Tags (Comma-separated)</label>
+            <input type="text" id="dsaTagsInput" class="form-control" placeholder="e.g. Google, Amazon, TCS Digital">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Problem External Link</label>
+            <input type="url" id="dsaLinkInput" class="form-control" placeholder="https://leetcode.com/problems/...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Optimal Solution Approach</label>
+            <textarea id="dsaApproachInput" class="form-control" rows="3" placeholder="Time and space complexity + optimal pattern..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addDsaModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Problem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerForge - Project Presentation & Defense Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #06b6d4;
+      --accent: #8b5cf6;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg); color: var(--text-main); overflow-x: hidden; height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Top Toolbar */
+    .toolbar {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; color: white; display: flex; align-items: center; gap: 0.5rem; }
+    .brand span { color: var(--secondary); }
+    .controls { display: flex; align-items: center; gap: 1rem; }
+    .btn-nav {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-nav:hover { background: var(--primary); border-color: var(--primary); }
+    .slide-indicator { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Slide Viewport */
+    .slide-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+    }
+    .slide-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 1100px;
+      height: 600px;
+      padding: 3.5rem;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.4s ease-out;
+      position: relative;
+      overflow-y: auto;
+    }
+    .slide-card.active { display: flex; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      background: rgba(79, 70, 229, 0.2);
+      border: 1px solid rgba(79, 70, 229, 0.4);
+      color: #a5b4fc;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .slide-title { font-size: 2.3rem; font-weight: 800; color: white; line-height: 1.2; margin-bottom: 1.5rem; }
+    .slide-title span { color: var(--secondary); }
+    
+    /* Content Elements */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    
+    .feature-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 14px;
+      transition: all 0.2s;
+    }
+    .feature-box:hover { border-color: var(--secondary); transform: translateY(-3px); }
+    .feature-box i { font-size: 1.8rem; color: var(--secondary); margin-bottom: 0.75rem; display: block; }
+    .feature-box h4 { font-size: 1.15rem; margin-bottom: 0.5rem; color: white; }
+    .feature-box p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .bullet-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1.05rem; color: #cbd5e1; line-height: 1.6; }
+    .bullet-list li i { color: var(--success); font-size: 1.2rem; margin-top: 0.2rem; }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* Speaker Notes Bar */
+    .speaker-notes-bar {
+      background: #090d16;
+      border-top: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .notes-label { font-size: 0.8rem; font-weight: 800; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .notes-text { font-size: 0.9rem; color: #94a3b8; line-height: 1.5; flex: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Toolbar -->
+  <div class="toolbar">
+    <div class="brand">
+      <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span> <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal; margin-left: 0.5rem;">| Project Defense Deck</span>
+    </div>
+    <div class="controls">
+      <button class="btn-nav" onclick="prevSlide()"><i class="fas fa-chevron-left"></i> Prev</button>
+      <span class="slide-indicator" id="slideIndicator">Slide 1 / 12</span>
+      <button class="btn-nav" onclick="nextSlide()">Next <i class="fas fa-chevron-right"></i></button>
+      <button class="btn-nav" onclick="toggleFullScreen()"><i class="fas fa-expand"></i> Fullscreen</button>
+    </div>
+  </div>
+
+  <!-- Main Slide Viewport -->
+  <div class="slide-stage">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide-card active" data-notes="Welcome everyone! Today I am presenting CareerForge, an integrated full-stack platform designed to bridge the gap between job discovery and comprehensive campus placement preparation.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-rocket"></i> Full-Stack Engineering Project</div>
+        <h1 class="slide-title" style="font-size: 3.2rem; margin-top: 1rem;">Career<span>Forge</span></h1>
+        <p style="font-size: 1.4rem; color: #cbd5e1; max-width: 800px; line-height: 1.5; margin-bottom: 2rem;">
+          Unified Job Portal, Campus Placement Preparation Hub & SDE Interview Readiness Ecosystem
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-top: auto;">
+        <div class="feature-box">
+          <i class="fas fa-code"></i>
+          <h4>Pure Java Backend</h4>
+          <p>Layered Architecture (Controller, Service, DAO, POJO) with dual MySQL / Embedded SQL Engine.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fab fa-html5"></i>
+          <h4>Pure Vanilla Frontend</h4>
+          <p>HTML5, Modern CSS3 & Vanilla JavaScript without external frontend framework bloat.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-shield-halved"></i>
+          <h4>HMAC-SHA256 Auth</h4>
+          <p>Secure stateless token authentication with Salted SHA-256 password hashing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Problem Statement -->
+    <div class="slide-card" data-notes="Explain the dilemma students face: job portals don't teach you how to crack exams, and preparation websites don't offer direct company job postings. CareerForge unifies them.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-exclamation-triangle"></i> Problem Statement</div>
+        <h2 class="slide-title">The Fragmented <span>Campus Placement</span> Landscape</h2>
+      </div>
+
+      <div class="grid-2" style="align-items: center;">
+        <ul class="bullet-list">
+          <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> <strong>Disjointed Ecosystem:</strong> Students hunt for jobs on LinkedIn/Naukri, study DSA on LeetCode, and practice Aptitude on separate disparate blogs.</li>
+          <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> <strong>Unclear Hiring Blueprints:</strong> Students lack round-by-round syllabus, time limits, and question patterns for top tech recruiters like TCS, Infosys, Accenture.</li>
+          <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> <strong>Zero Unified Progress Tracking:</strong> No single platform tracks applications, DSA problem sheet completion, and MCQ mock exam scores together.</li>
+        </ul>
+
+        <div class="feature-box" style="border-left: 4px solid var(--secondary); padding: 2rem;">
+          <h3 style="color: var(--secondary); margin-bottom: 1rem; font-size: 1.3rem;"><i class="fas fa-bullseye"></i> The Core Need</h3>
+          <p style="font-size: 1rem; color: #e2e8f0; line-height: 1.7;">
+            A modern, performant, all-in-one platform combining a robust <strong>Job Portal</strong> with structured <strong>Aptitude, DSA, Technical, and HR Preparation Modules</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: System Architecture -->
+    <div class="slide-card" data-notes="Walk the committee through our 3-tier architecture: Vanilla Web Presentation Layer -> Java 17/25 JDK Micro-HttpServer REST Backend -> Relational SQL Database Layer.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-sitemap"></i> High-Level Architecture</div>
+        <h2 class="slide-title">Clean <span>Layered Architecture</span> & Tech Stack</h2>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1rem;">
+        <div class="feature-box">
+          <i class="fas fa-desktop"></i>
+          <h4>1. Presentation Layer</h4>
+          <p style="margin-bottom: 1rem;">Pure Web Standards:</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="tech-badge">HTML5 Semantic</span>
+            <span class="tech-badge">CSS3 Variables</span>
+            <span class="tech-badge">Vanilla JS Fetch</span>
+          </div>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-server"></i>
+          <h4>2. Backend API Layer</h4>
+          <p style="margin-bottom: 1rem;">Java Enterprise Layering:</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="tech-badge">10 REST Controllers</span>
+            <span class="tech-badge">8 Business Services</span>
+            <span class="tech-badge">8 JDBC Repositories</span>
+          </div>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-database"></i>
+          <h4>3. Persistence Layer</h4>
+          <p style="margin-bottom: 1rem;">Dual Database Engine:</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="tech-badge">MySQL 8.0</span>
+            <span class="tech-badge">Embedded SQL Auto-Fallback</span>
+            <span class="tech-badge">19 Relational Tables</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Core Module 1 - Job Portal -->
+    <div class="slide-card" data-notes="Highlight the Job Portal features: 16+ pre-seeded roles, multi-criteria filtering, live search, 1-click modal application submission, and bookmarking.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-briefcase"></i> Core Module 1</div>
+        <h2 class="slide-title">Intelligent <span>Job Discovery & Application</span> Engine</h2>
+      </div>
+
+      <div class="grid-2">
+        <ul class="bullet-list">
+          <li><i class="fas fa-check-circle"></i> <strong>Multi-Parameter Filter Matrix:</strong> Search by Job Title, Location, Work Mode (Remote/Hybrid/Onsite), Batch Year (2025/2026), and Skill tags.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>1-Click Application Modal:</strong> Autofills candidate college and branch details, with resume URL and cover letter submission.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Real-Time Duplicate Guard:</strong> Database-level check prevents accidental duplicate submissions for the same opening.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Bookmarking & Status:</strong> Instant save/unsave toggle synced to student dashboard.</li>
+        </ul>
+
+        <div class="feature-box">
+          <h4 style="color: var(--secondary);"><i class="fas fa-building"></i> Featured Openings</h4>
+          <p style="margin-bottom: 0.75rem;">16+ Seeded Live Positions from Fortune 500 Employers:</p>
+          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.7;">
+            • TCS Digital / Prime (INR 7.5 - 9.0 LPA)<br>
+            • Infosys Specialist Programmer (INR 9.5 - 11.5 LPA)<br>
+            • Accenture Advanced ASE (INR 6.5 - 7.5 LPA)<br>
+            • Deloitte USI Analyst (INR 7.6 - 8.5 LPA)<br>
+            • IBM Associate System Engineer (INR 5.5 - 6.5 LPA)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Core Module 2 - Placement Prep Hub -->
+    <div class="slide-card" data-notes="Discuss the Placement Prep Hub covering all four hiring pillars: Quantitative Aptitude, DSA Notes, Technical Core CS Subjects, and HR Behavioral Framework.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-graduation-cap"></i> Core Module 2</div>
+        <h2 class="slide-title">4-Pillar <span>Placement Preparation Hub</span></h2>
+      </div>
+
+      <div class="grid-4" style="margin-top: 1rem;">
+        <div class="feature-box">
+          <i class="fas fa-calculator"></i>
+          <h4>1. Aptitude</h4>
+          <p>Time & Work, Speed & Distance, Percentages, Ratio, LCM unit method shortcuts & formula cheat-sheets.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-code"></i>
+          <h4>2. DSA Theory</h4>
+          <p>Two-pointer patterns, Sliding window, Recursion, Trees, Dynamic Programming (DP) state formulation.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-laptop-code"></i>
+          <h4>3. Core CS Tech</h4>
+          <p>Core Java, OOPs 4 Pillars, DBMS ACID properties & Normalization, OS Deadlocks, CN OSI 7-Layer model.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-user-tie"></i>
+          <h4>4. HR Interview</h4>
+          <p>STAR behavioral answering framework, Present-Past-Future self-introduction pitch, and negotiation tactics.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Core Module 3 - DSA Sheet -->
+    <div class="slide-card" data-notes="Demonstrate the dedicated Topic-wise DSA sheet with 18 topics, 35+ high-frequency problems, interactive status toggles, and live percentage progress calculation.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-fire"></i> Core Module 3</div>
+        <h2 class="slide-title">Interactive <span>Topic-Wise DSA Sheet</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <ul class="bullet-list">
+          <li><i class="fas fa-check-circle"></i> <strong>18 Curated Topics:</strong> Arrays, Strings, Linked Lists, Stacks, Trees, BST, Greedy, DP, Graph Algorithms, and System Design.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Problem Approach Modals:</strong> Built-in popup explaining the optimal strategy, intuition, and Big-O Time & Space complexities.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Status Management:</strong> Individual problem tracking with `Todo`, `In Progress`, and `Solved` states.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Live Progress Bar:</strong> Dynamically calculates overall % completion and breakdown by Easy, Medium, and Hard difficulty.</li>
+        </ul>
+
+        <div class="feature-box" style="display: flex; flex-direction: column; justify-content: center;">
+          <h4 style="color: var(--secondary);"><i class="fas fa-chart-pie"></i> Curriculum Distribution</h4>
+          <p style="margin-bottom: 0.5rem;">35+ SDE Benchmark Problems:</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+            <span class="tech-badge" style="color: #10b981;">18 Easy Problems</span>
+            <span class="tech-badge" style="color: #f59e0b;">14 Medium Problems</span>
+            <span class="tech-badge" style="color: #ef4444;">3 Hard Problems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Core Module 4 - Company Guides -->
+    <div class="slide-card" data-notes="Explain the Company Blueprint system: detailed breakdown of 12 top recruiters with hiring rounds, exam patterns, time limits, and eligibility criteria.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-city"></i> Core Module 4</div>
+        <h2 class="slide-title">Company-Wise <span>Hiring Blueprints</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <ul class="bullet-list">
+          <li><i class="fas fa-check-circle"></i> <strong>12 Top Tech Employers:</strong> TCS, Infosys, Wipro, Accenture, Capgemini, Cognizant, Deloitte, HCLTech, Tech Mahindra, Hexaware, IBM, LTIMindtree.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Round-by-Round Visual Pipeline:</strong> Clear stage progression from Online Assessment to Technical & HR Interviews.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Exam Pattern Specifications:</strong> Section names, question counts, duration in minutes, negative marking policies, and syllabus topics.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Eligibility Matrix:</strong> Minimum percentage/CGPA requirements, eligible branches, and allowable backlogs.</li>
+        </ul>
+
+        <div class="feature-box">
+          <h4 style="color: var(--secondary);"><i class="fas fa-table"></i> Sample Blueprint: TCS NQT</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.7; margin-top: 0.5rem;">
+            • <strong>Numerical Ability:</strong> 20 Qs | 25 Mins | No Negative<br>
+            • <strong>Verbal Ability:</strong> 25 Qs | 25 Mins | No Negative<br>
+            • <strong>Reasoning Ability:</strong> 20 Qs | 25 Mins | No Negative<br>
+            • <strong>Advanced Coding:</strong> 2 Qs | 45 Mins | C/C++/Java/Python
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Core Module 5 - Assessment & Practice Engine -->
+    <div class="slide-card" data-notes="Walk through our interactive MCQ quiz runner: immediate feedback, step-by-step solutions, score cards, and database attempt recording.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-pencil-alt"></i> Core Module 5</div>
+        <h2 class="slide-title">Real-Time <span>Practice & Assessment</span> Engine</h2>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1rem;">
+        <div class="feature-box">
+          <i class="fas fa-sliders"></i>
+          <h4>Dynamic Question Bank</h4>
+          <p>Filters questions by category (Aptitude, DSA, Technical, HR, Company-specific) and difficulty level.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-bolt"></i>
+          <h4>Instant Validation</h4>
+          <p>Check Answer button reveals correct option, highlights candidate mistake in red/green, and displays step-by-step explanation.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-trophy"></i>
+          <h4>Scoring & Persistence</h4>
+          <p>Calculates percentage, correct/incorrect counters, evaluates pass/fail score, and logs attempt history to database.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Core Module 6 - Student & Admin Dashboards -->
+    <div class="slide-card" data-notes="Highlight Role-Based Access Control: Students track applications, saved jobs, and progress. Admins view analytics, manage jobs, companies, and update applicant statuses.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-user-shield"></i> Role-Based Dashboards</div>
+        <h2 class="slide-title">Dual Portals: <span>Student & Admin Control</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-box" style="border-left: 4px solid var(--primary);">
+          <h4 style="color: var(--primary);"><i class="fas fa-user-graduate"></i> Student Dashboard</h4>
+          <ul class="bullet-list" style="margin-top: 0.75rem; gap: 0.6rem;">
+            <li><i class="fas fa-check"></i> Real-time Application Status Tracker (`Applied`, `Review`, `Interview`, `Selected`)</li>
+            <li><i class="fas fa-check"></i> Bookmarked positions quick access</li>
+            <li><i class="fas fa-check"></i> DSA sheet completion radial progress</li>
+            <li><i class="fas fa-check"></i> Candidate profile & skills management</li>
+          </ul>
+        </div>
+
+        <div class="feature-box" style="border-left: 4px solid var(--secondary);">
+          <h4 style="color: var(--secondary);"><i class="fas fa-shield-alt"></i> Admin Control Center</h4>
+          <ul class="bullet-list" style="margin-top: 0.75rem; gap: 0.6rem;">
+            <li><i class="fas fa-check"></i> High-level metrics (Total Jobs, Companies, Applicants, Users)</li>
+            <li><i class="fas fa-check"></i> Complete CRUD operations on Job Openings</li>
+            <li><i class="fas fa-check"></i> Add new partner companies & hiring rounds</li>
+            <li><i class="fas fa-check"></i> Review student applications and change status</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: Database Schema & Security -->
+    <div class="slide-card" data-notes="Explain the relational database design: 19 tables in 3NF with foreign keys, indexes, and our cryptographic security design.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-lock"></i> Engineering Deep Dive</div>
+        <h2 class="slide-title">Database Design & <span>Security Architecture</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-box">
+          <h4 style="color: var(--secondary);"><i class="fas fa-database"></i> 19 Relational Tables</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; margin-top: 0.5rem;">
+            • <code>users</code>, <code>admins</code> (Identity & Roles)<br>
+            • <code>companies</code>, <code>hiring_process</code>, <code>exam_patterns</code>, <code>eligibility_criteria</code><br>
+            • <code>jobs</code>, <code>applications</code>, <code>saved_jobs</code><br>
+            • <code>preparation_categories</code>, <code>revision_notes</code>, <code>user_note_progress</code><br>
+            • <code>dsa_topics</code>, <code>dsa_problems</code>, <code>user_dsa_progress</code><br>
+            • <code>practice_questions</code>, <code>question_options</code>, <code>practice_attempts</code>
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4 style="color: var(--success);"><i class="fas fa-shield-halved"></i> Cryptographic Security</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; margin-top: 0.5rem;">
+            • <strong>Password Hashing:</strong> Salted SHA-256 with 16-byte cryptographically secure random salt.<br>
+            • <strong>Token Authentication:</strong> Stateless HMAC-SHA256 signature verification with 7-day token expiry.<br>
+            • <strong>SQL Injection Prevention:</strong> 100% PreparedStatements across all 8 Repository DAOs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: Live Demonstration Highlights -->
+    <div class="slide-card" data-notes="Summarize the live verification results: all 10 endpoints responding with 200 OK, full persistence verified, and automated E2E tests passing.">
+      <div>
+        <div class="slide-tag"><i class="fas fa-check-double"></i> Live Verification</div>
+        <h2 class="slide-title">Platform Verification & <span>Live Testing Metrics</span></h2>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1rem;">
+        <div class="feature-box" style="text-align: center;">
+          <h2 style="color: var(--primary); font-size: 3rem; margin-bottom: 0.25rem;">16+</h2>
+          <p style="font-weight: 700; color: white;">Active Job Openings</p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Complete with salary, eligibility & application flow</p>
+        </div>
+        <div class="feature-box" style="text-align: center;">
+          <h2 style="color: var(--secondary); font-size: 3rem; margin-bottom: 0.25rem;">35+</h2>
+          <p style="font-weight: 700; color: white;">DSA Problems & Notes</p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Across 18 topic roadmaps with solution modals</p>
+        </div>
+        <div class="feature-box" style="text-align: center;">
+          <h2 style="color: var(--success); font-size: 3rem; margin-bottom: 0.25rem;">12</h2>
+          <p style="font-weight: 700; color: white;">Company Blueprints</p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">TCS, Infosys, Wipro, Accenture, Deloitte & more</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: Conclusion & Q&A -->
+    <div class="slide-card" data-notes="Thank the panel and conclude: CareerForge delivers an enterprise-grade full-stack solution with zero external frameworks, ready for campus placement recruitment.">
+      <div style="text-align: center; margin-top: 2rem;">
+        <div class="slide-tag" style="margin: 0 auto 1.5rem auto;"><i class="fas fa-award"></i> Project Conclusion</div>
+        <h1 class="slide-title" style="font-size: 3.2rem;">Thank You!</h1>
+        <p style="font-size: 1.3rem; color: #cbd5e1; max-width: 700px; margin: 0 auto 2rem auto; line-height: 1.6;">
+          <strong>CareerForge</strong> represents a complete, professional, and modern Full-Stack engineering solution for campus recruitment.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+          <a href="http://localhost:8080/" target="_blank" class="btn-nav" style="background: var(--primary); padding: 0.75rem 1.75rem; font-size: 1.1rem; text-decoration: none;">
+            <i class="fas fa-globe"></i> Launch Live Website Demo
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-top: auto; border-top: 1px solid var(--border); padding-top: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        CareerForge Full-Stack Project | Built with Pure Java, MySQL / SQL & Vanilla Web Technologies
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Speaker Notes Footer -->
+  <div class="speaker-notes-bar">
+    <div class="notes-label"><i class="fas fa-comment-dots"></i> Speaker Notes:</div>
+    <div class="notes-text" id="speakerNotesText">
+      Welcome everyone! Today I am presenting CareerForge, an integrated full-stack platform designed to bridge the gap between job discovery and comprehensive campus placement preparation.
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide-card');
+    const indicator = document.getElementById('slideIndicator');
+    const notesText = document.getElementById('speakerNotesText');
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide) {
+          s.classList.add('active');
+          notesText.innerText = s.dataset.notes || 'Presentation overview.';
+        } else {
+          s.classList.remove('active');
+        }
+      });
+      indicator.innerText = `Slide ${currentSlide + 1} / ${slides.length}`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullScreen();
+      }
+    });
+  </script>
+</body>
+</html>

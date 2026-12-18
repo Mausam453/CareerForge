@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerForge | Find Jobs, Prepare Smart & Crack Campus Placements</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Rendered dynamically by api.js -->
+      </div>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="hero-tag">
+        <i class="fas fa-bolt"></i> India's #1 Placement & Campus Recruitment Hub
+      </div>
+      <h1 class="hero-title">
+        Find Jobs. Prepare Smart.<br><span>Crack Your Dream Company.</span>
+      </h1>
+      <p class="hero-subtitle">
+        One unified platform for job search, placement preparation, DSA practice sheets, and company-specific interview blueprints.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="jobs.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-briefcase"></i> Explore Jobs
+        </a>
+        <a href="preparation.html" class="btn btn-secondary btn-lg">
+          <i class="fas fa-graduation-cap"></i> Start Preparation
+        </a>
+      </div>
+
+      <!-- Live Platform Counters -->
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" id="statJobs">500+</span>
+          <span class="stat-label">Active Campus Jobs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="statQuestions">1000+</span>
+          <span class="stat-label">Placement MCQs & Questions</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="statCompanies">50+</span>
+          <span class="stat-label">Hiring Company Profiles</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="statDsa">100+</span>
+          <span class="stat-label">Curated DSA Problems</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Search Bar Banner -->
+  <section style="margin-top: -2rem; position: relative; z-index: 10;">
+    <div class="container">
+      <div class="search-filter-box" style="box-shadow: var(--shadow-xl);">
+        <form id="heroSearchForm" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <div class="search-input-group" style="flex: 2; min-width: 260px;">
+            <i class="fas fa-search"></i>
+            <input type="text" id="heroSearchKeyword" placeholder="Search by job title, skills (e.g. Java, Python), or company...">
+          </div>
+          <div style="flex: 1; min-width: 180px;">
+            <select class="filter-select" id="heroSearchLocation">
+              <option value="">All Locations</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Noida">Noida / Gurgaon</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Mumbai">Mumbai</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.75rem;">
+            <i class="fas fa-filter"></i> Search Opportunities
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placement Preparation Hub Modules -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-subtitle">Structured Learning</span>
+        <h2 class="section-title">All-in-One Placement Preparation Modules</h2>
+        <p style="max-width: 650px; margin: 0.5rem auto 0;">Master the exact topics top IT firms and product giants test in online assessments and technical rounds.</p>
+      </div>
+
+      <div class="grid-4">
+        <!-- Aptitude Card -->
+        <div class="card">
+          <div class="feature-icon" style="background: #e0f2fe; color: #0284c7;">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">Aptitude Preparation</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1.25rem;">Quantitative Aptitude, Logical Reasoning, Verbal Ability & Data Interpretation with formula sheets and tricks.</p>
+          <div style="margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="badge badge-neutral">Time & Work</span>
+            <span class="badge badge-neutral">Syllogisms</span>
+            <span class="badge badge-neutral">Percentages</span>
+          </div>
+          <a href="preparation.html?cat=aptitude" class="btn btn-outline btn-sm" style="width: 100%;">
+            Explore Aptitude Notes <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- DSA Card -->
+        <div class="card">
+          <div class="feature-icon" style="background: #eef2ff; color: #4f46e5;">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">DSA Mastery Sheet</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1.25rem;">18 Topic-wise patterns from Arrays and Two Pointers to Trees, Graphs, and Dynamic Programming with progress tracking.</p>
+          <div style="margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="badge badge-neutral">Sliding Window</span>
+            <span class="badge badge-neutral">BST</span>
+            <span class="badge badge-neutral">DP</span>
+          </div>
+          <a href="dsa.html" class="btn btn-outline btn-sm" style="width: 100%;">
+            Open DSA Sheet <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Technical Card -->
+        <div class="card">
+          <div class="feature-icon" style="background: #f0fdf4; color: #16a34a;">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">Technical Interview</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1.25rem;">Core Computer Science fundamentals: Java 17+, OOPs, DBMS ACID properties, SQL normalization, OS threads & networks.</p>
+          <div style="margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="badge badge-neutral">Core Java</span>
+            <span class="badge badge-neutral">SQL Joins</span>
+            <span class="badge badge-neutral">OS Deadlocks</span>
+          </div>
+          <a href="preparation.html?cat=technical" class="btn btn-outline btn-sm" style="width: 100%;">
+            Technical Notes <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- HR Card -->
+        <div class="card">
+          <div class="feature-icon" style="background: #fff7ed; color: #ea580c;">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">HR & Behavioral</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1.25rem;">Winning frameworks for "Tell Me About Yourself", STAR behavioral method, situational questions, and salary negotiation.</p>
+          <div style="margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="badge badge-neutral">STAR Method</span>
+            <span class="badge badge-neutral">Weaknesses</span>
+            <span class="badge badge-neutral">5-Year Vision</span>
+          </div>
+          <a href="preparation.html?cat=hr" class="btn btn-outline btn-sm" style="width: 100%;">
+            HR Guide & Answers <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Jobs Grid -->
+  <section class="section" style="background: var(--bg-surface);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-subtitle">Fresh Openings</span>
+          <h2 class="section-title">Latest Campus & Fresher Jobs</h2>
+        </div>
+        <a href="jobs.html" class="btn btn-secondary">
+          View All Jobs <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="grid-3" id="homeJobsGrid">
+        <!-- Rendered by main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Company-wise Hiring Process Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-subtitle">Crack Top Recruiters</span>
+        <h2 class="section-title">Company-wise Hiring Process & Exam Patterns</h2>
+        <p style="max-width: 650px; margin: 0.5rem auto 0;">Detailed eligibility criteria, exam patterns, marks breakdown, and past rounds for 12+ tier-1 companies.</p>
+      </div>
+
+      <div class="grid-4" id="homeCompaniesGrid">
+        <!-- Rendered by main.js -->
+      </div>
+
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="companies.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-building"></i> Explore All 12+ Companies
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice Callout Banner -->
+  <section style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: white; padding: 4.5rem 0; border-radius: var(--radius-lg); margin: 2rem 1.5rem;">
+    <div class="container text-center" style="text-align: center; max-width: 800px; margin: 0 auto;">
+      <h2 style="color: white; font-size: 2.4rem; margin-bottom: 1rem;">Ready to Test Your Placement Readiness?</h2>
+      <p style="color: #cbd5e1; font-size: 1.15rem; margin-bottom: 2rem;">
+        Practice 90+ timed MCQs across Quantitative Aptitude, Core Java, SQL, Operating Systems, and company-specific assessments with instant automated scoring.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="practice.html?cat=aptitude" class="btn btn-primary btn-lg">
+          <i class="fas fa-play"></i> Start Aptitude Quiz
+        </a>
+        <a href="practice.html?cat=technical" class="btn btn-secondary btn-lg">
+          <i class="fas fa-laptop-code"></i> Start Technical Quiz
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+          </a>
+          <p style="margin-bottom: 1.25rem;">Empowering college students, fresh graduates, and career changers to secure high-growth software engineering roles through structured placement preparation and live job opportunities.</p>
+          <div style="display: flex; gap: 1rem; font-size: 1.25rem;">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Job Portal</h4>
+          <ul class="footer-links">
+            <li><a href="jobs.html">Browse All Jobs</a></li>
+            <li><a href="jobs.html?workMode=remote">Remote Jobs</a></li>
+            <li><a href="jobs.html?jobType=internship">Campus Internships</a></li>
+            <li><a href="jobs.html?batch=2026">2026 Batch Openings</a></li>
+            <li><a href="dashboard.html">Applied Applications</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Preparation</h4>
+          <ul class="footer-links">
+            <li><a href="preparation.html?cat=aptitude">Aptitude & Reasoning</a></li>
+            <li><a href="dsa.html">Topic-wise DSA Sheet</a></li>
+            <li><a href="preparation.html?cat=technical">Core Java & CS Subjects</a></li>
+            <li><a href="preparation.html?cat=hr">HR Interview Blueprint</a></li>
+            <li><a href="practice.html">Timed Practice MCQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Top Companies</h4>
+          <ul class="footer-links">
+            <li><a href="company-details.html?id=1">TCS NQT Hiring Guide</a></li>
+            <li><a href="company-details.html?id=2">Infosys DSE & SP Exam</a></li>
+            <li><a href="company-details.html?id=4">Accenture ASE Rounds</a></li>
+            <li><a href="company-details.html?id=3">Wipro Elite NTH Guide</a></li>
+            <li><a href="companies.html">View All 12 Companies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Vanilla Web Technologies.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

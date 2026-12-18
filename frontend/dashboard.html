@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Placement Dashboard | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Dashboard Content -->
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+    <!-- Top Welcome Card & User Profile Card -->
+    <div class="card" style="margin-bottom: 2rem; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+          <div style="width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800;" id="userProfileInitial">
+            A
+          </div>
+          <div>
+            <h1 id="dashUserName" style="font-size: 1.85rem; margin-bottom: 0.25rem;">Loading Student Profile...</h1>
+            <p id="dashUserCollege" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;" id="dashMetaBadges"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-sm" onclick="openModal('editProfileModal')">
+          <i class="fas fa-edit"></i> Edit Profile
+        </button>
+      </div>
+    </div>
+
+    <!-- Analytics & Progress Row -->
+    <div class="grid-3" style="margin-bottom: 2.5rem;">
+      <!-- Applied Jobs Counter -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Job Applications Submitted</p>
+        <h2 id="dashAppliedCount" style="font-size: 2.25rem; color: var(--primary); margin: 0.25rem 0;">0</h2>
+        <a href="#appliedJobsSection" style="font-size: 0.85rem; font-weight: 600;">View application tracking &rarr;</a>
+      </div>
+
+      <!-- Saved Jobs Counter -->
+      <div class="card" style="border-left: 4px solid var(--secondary);">
+        <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Bookmarked Opportunities</p>
+        <h2 id="dashSavedCount" style="font-size: 2.25rem; color: var(--secondary); margin: 0.25rem 0;">0</h2>
+        <a href="#savedJobsSection" style="font-size: 0.85rem; font-weight: 600;">View saved positions &rarr;</a>
+      </div>
+
+      <!-- DSA Sheet Progress -->
+      <div class="card" style="border-left: 4px solid var(--success);">
+        <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">DSA Sheet Completion</p>
+        <h2 id="dashDsaPercentage" style="font-size: 2.25rem; color: var(--success); margin: 0.25rem 0;">0%</h2>
+        <div class="progress-bar-container" style="margin-bottom: 0.5rem;">
+          <div class="progress-bar-fill" id="dashDsaProgressFill" style="width: 0%;"></div>
+        </div>
+        <p id="dashDsaDetailText" style="font-size: 0.8rem; color: var(--text-muted);">0 / 0 Solved</p>
+      </div>
+    </div>
+
+    <!-- Preparation Modules Progress -->
+    <div class="card" style="margin-bottom: 2.5rem;">
+      <h3 style="margin-bottom: 1.25rem;"><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> Preparation Modules Progress</h3>
+      <div class="grid-4" id="dashPrepModulesGrid">
+        <!-- Rendered by dashboard.js -->
+      </div>
+    </div>
+
+    <!-- Applied Jobs Section -->
+    <div class="card" id="appliedJobsSection" style="margin-bottom: 2.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h3><i class="fas fa-paper-plane" style="color: var(--primary);"></i> My Job Applications</h3>
+        <a href="jobs.html" class="btn btn-secondary btn-sm">Explore More Jobs</a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Role Title</th>
+              <th>Company</th>
+              <th>Applied Date</th>
+              <th>Resume Attached</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="appliedJobsTableBody">
+            <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No job applications submitted yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Saved Jobs Section -->
+    <div class="card" id="savedJobsSection" style="margin-bottom: 2.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h3><i class="fas fa-bookmark" style="color: var(--primary);"></i> Bookmarked Jobs</h3>
+        <a href="jobs.html?saved=true" class="btn btn-secondary btn-sm">Open Saved Board</a>
+      </div>
+
+      <div class="grid-3" id="savedJobsGrid">
+        <!-- Rendered by dashboard.js -->
+      </div>
+    </div>
+
+    <!-- Recent Practice Quiz History -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h3><i class="fas fa-clock-rotate-left" style="color: var(--primary);"></i> Practice Assessment Attempts</h3>
+        <a href="practice.html" class="btn btn-primary btn-sm">Start New Quiz</a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Attempted At</th>
+              <th>Category</th>
+              <th>Total MCQs</th>
+              <th>Correct</th>
+              <th>Score %</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody id="dashPracticeTableBody">
+            <!-- Rendered by dashboard.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Update Student Profile</h3>
+        <button class="modal-close" onclick="closeModal('editProfileModal')">&times;</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="editName" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="editPhone" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">College / University</label>
+            <input type="text" id="editCollege" class="form-control">
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Degree</label>
+              <input type="text" id="editDegree" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Branch</label>
+              <input type="text" id="editBranch" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Graduation Year</label>
+            <input type="number" id="editGradYear" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Technical Skills (Comma separated)</label>
+            <input type="text" id="editSkills" class="form-control">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editProfileModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+

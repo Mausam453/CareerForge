@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-wrapper {
+      min-height: calc(100vh - 72px - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-surface);
+    }
+    .auth-card {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: var(--shadow-xl);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 1.85rem; margin-bottom: 0.35rem;">Create Your Student Profile</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Join thousands of students cracking placements at top tech enterprises.</p>
+      </div>
+
+      <form id="registerForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="regName" class="form-control" required placeholder="e.g. Aarav Sharma">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" id="regEmail" class="form-control" required placeholder="name@domain.com">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" id="regPassword" class="form-control" required placeholder="Create strong password">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="+91 9876543210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">College / University *</label>
+          <input type="text" id="regCollege" class="form-control" required placeholder="e.g. National Institute of Technology / IIT / VIT">
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">Degree</label>
+            <select id="regDegree" class="form-control">
+              <option value="B.Tech">B.Tech / B.E.</option>
+              <option value="M.Tech">M.Tech / M.E.</option>
+              <option value="MCA">MCA</option>
+              <option value="BCA">BCA</option>
+              <option value="B.Sc">B.Sc / M.Sc</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Branch / Discipline</label>
+            <input type="text" id="regBranch" class="form-control" placeholder="e.g. CSE / IT / ECE">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Graduation Year</label>
+            <select id="regGradYear" class="form-control">
+              <option value="2025">2025 Batch</option>
+              <option value="2026" selected>2026 Batch</option>
+              <option value="2027">2027 Batch</option>
+              <option value="2028">2028 Batch</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Key Skills (Comma-separated)</label>
+          <input type="text" id="regSkills" class="form-control" placeholder="e.g. Java, Spring Boot, MySQL, Data Structures, JavaScript">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="registerSubmitBtn" style="width: 100%; margin-top: 1rem; margin-bottom: 1.25rem;">
+          <i class="fas fa-user-plus"></i> Create CareerForge Account
+        </button>
+
+        <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+          Already have an account? <a href="login.html" style="font-weight: 600;">Log in here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
+

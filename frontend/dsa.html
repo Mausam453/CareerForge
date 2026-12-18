@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic-wise DSA Sheet | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dsa-hero-stats {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      color: white;
+      padding: 2.5rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .topic-accordion {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .topic-header {
+      padding: 1.25rem 1.5rem;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: var(--transition);
+    }
+    .topic-header:hover {
+      background: var(--bg-surface);
+    }
+    .topic-header.open {
+      border-bottom-color: var(--border-color);
+      background: var(--bg-surface);
+    }
+    .topic-body {
+      display: none;
+    }
+    .topic-body.open {
+      display: block;
+    }
+    .status-select {
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link active">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+    <!-- DSA Header & Live Progress Ring Banner -->
+    <div class="dsa-hero-stats">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+        <div style="flex: 2; min-width: 300px;">
+          <span class="hero-tag" style="margin-bottom: 0.75rem;"><i class="fas fa-fire"></i> SDE Placement Coding Sheet</span>
+          <h1 style="color: white; font-size: 2.2rem; margin-bottom: 0.5rem;">Topic-wise DSA Roadmap</h1>
+          <p style="color: #cbd5e1; font-size: 1rem;">Master 35+ high-frequency coding patterns tested by FAANG, TCS Digital, Infosys Power Programmer, and top product companies.</p>
+
+          <div style="margin-top: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.35rem;">
+              <span>Overall Completion Progress</span>
+              <strong id="dsaProgressText">0 / 0 Solved (0%)</strong>
+            </div>
+            <div class="progress-bar-container" style="height: 10px; background: rgba(255, 255, 255, 0.15);">
+              <div class="progress-bar-fill" id="dsaProgressBarFill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; flex: 1; min-width: 250px; justify-content: space-around;">
+          <div style="text-align: center;">
+            <h3 style="color: #4ade80; font-size: 2rem;" id="easyCount">0</h3>
+            <span class="badge diff-easy">Easy Solved</span>
+          </div>
+          <div style="text-align: center;">
+            <h3 style="color: #facc15; font-size: 2rem;" id="medCount">0</h3>
+            <span class="badge diff-medium">Medium Solved</span>
+          </div>
+          <div style="text-align: center;">
+            <h3 style="color: #f87171; font-size: 2rem;" id="hardCount">0</h3>
+            <span class="badge diff-hard">Hard Solved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="search-filter-box" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+        <div class="search-input-group" style="flex: 2; min-width: 260px;">
+          <i class="fas fa-search"></i>
+          <input type="text" id="dsaSearchInput" placeholder="Search by problem name or company tag (e.g. Two Sum, Amazon, TCS)...">
+        </div>
+        <div style="flex: 1; min-width: 160px;">
+          <select id="dsaDifficultyFilter" class="filter-select">
+            <option value="">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div style="flex: 1; min-width: 160px;">
+          <select id="dsaStatusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="SOLVED">Solved</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="NOT_STARTED">Not Started</option>
+          </select>
+        </div>
+        <button id="dsaResetBtn" class="btn btn-secondary btn-sm" style="padding: 0.65rem 1rem;">
+          <i class="fas fa-redo"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Accordion List of DSA Topics & Problems -->
+    <div id="dsaTopicContainer">
+      <!-- Rendered dynamically by dsa.js -->
+    </div>
+  </div>
+
+  <!-- Problem Approach Modal -->
+  <div class="modal-overlay" id="problemApproachModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="approachModalTitle">Problem Solution Strategy</h3>
+        <button class="modal-close" onclick="closeModal('problemApproachModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 1.25rem;">
+          <span id="approachDifficultyBadge" class="badge"></span>
+          <span id="approachTopicBadge" class="badge badge-neutral"></span>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-main);"><i class="fas fa-question-circle"></i> Problem Description</h4>
+          <p id="approachProblemDesc" style="line-height: 1.7; color: var(--text-muted);"></p>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--primary);"><i class="fas fa-lightbulb"></i> Optimal Approach & Time Complexity</h4>
+          <div id="approachSolutionText" style="background: var(--bg-surface); padding: 1.25rem; border-radius: var(--radius-md); line-height: 1.7; white-space: pre-line; font-size: 0.95rem;"></div>
+        </div>
+        <div>
+          <a id="approachExternalLink" href="#" target="_blank" class="btn btn-primary" style="width: 100%;">
+            Solve on LeetCode / GeeksforGeeks <i class="fas fa-external-link-alt"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/dsa.js"></script>
+</body>
+</html>
+

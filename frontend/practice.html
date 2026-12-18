@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Practice System | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .quiz-card {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: white;
+      font-size: 1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+      margin-bottom: 0.85rem;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-surface);
+      border-color: var(--primary);
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .option-btn.incorrect {
+      border-color: var(--danger);
+      background: #fef2f2;
+      color: #991b1b;
+      font-weight: 700;
+    }
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: white;
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: white;
+    }
+    .option-btn.incorrect .option-letter {
+      background: var(--danger);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+        <li><a href="practice.html" class="nav-link active">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <div style="background: var(--bg-surface); padding: 3rem 0 2rem; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Interactive Practice & Assessment System</h1>
+      <p style="color: var(--text-muted);">Timed MCQ quizzes and company assessments with immediate step-by-step solutions and database attempt tracking.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Quiz Selector Bar -->
+    <div class="search-filter-box" id="quizControlsBox" style="margin-bottom: 2rem;">
+      <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 180px;">
+          <label class="form-label">Category</label>
+          <select id="practiceCategorySelect" class="filter-select">
+            <option value="all">All Placement Questions</option>
+            <option value="aptitude">Quantitative & Reasoning</option>
+            <option value="technical">Core Technical (Java, SQL, OS, CN)</option>
+            <option value="hr">HR & Behavioral</option>
+            <option value="company">Company Specific (TCS, Infosys, etc.)</option>
+          </select>
+        </div>
+
+        <div style="flex: 1; min-width: 180px;">
+          <label class="form-label">Difficulty</label>
+          <select id="practiceDifficultySelect" class="filter-select">
+            <option value="">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <button id="startNewQuizBtn" class="btn btn-primary">
+            <i class="fas fa-play"></i> Start Quiz Session
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Quiz Container -->
+    <div id="quizContainer">
+      <!-- Rendered by practice.js -->
+    </div>
+
+    <!-- Quiz Results Container (Hidden until completed) -->
+    <div id="quizResultContainer" style="display: none;">
+      <!-- Rendered by practice.js -->
+    </div>
+
+    <!-- Practice History Table -->
+    <div class="card" style="margin-top: 3rem;">
+      <h3 style="margin-bottom: 1.25rem;"><i class="fas fa-history" style="color: var(--primary);"></i> My Recent Practice History</h3>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Category</th>
+              <th>Total Questions</th>
+              <th>Correct Answers</th>
+              <th>Score Percentage</th>
+              <th>Performance Status</th>
+            </tr>
+          </thead>
+          <tbody id="practiceHistoryTableBody">
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-muted);">Please log in to record and view test history.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/practice.js"></script>
+</body>
+</html>
+

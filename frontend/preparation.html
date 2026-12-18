@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Preparation Hub | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .prep-card {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .prep-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .prep-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .prep-check-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+    .prep-check-btn.completed {
+      background: #ecfdf5;
+      color: #059669;
+      border-color: #a7f3d0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link active">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div style="background: var(--bg-surface); padding: 3rem 0 2rem; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Placement Preparation Hub</h1>
+      <p style="color: var(--text-muted);">Curated revision notes, high-yield formula sheets, code patterns, and HR behavioral frameworks.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Category Navigation Tabs -->
+    <div class="tabs-nav" id="categoryTabsNav">
+      <button class="tab-btn active" data-cat="all"><i class="fas fa-th-large"></i> All Topics</button>
+      <button class="tab-btn" data-cat="aptitude"><i class="fas fa-calculator"></i> Aptitude Preparation</button>
+      <button class="tab-btn" data-cat="dsa"><i class="fas fa-code"></i> DSA Mastery</button>
+      <button class="tab-btn" data-cat="technical"><i class="fas fa-laptop-code"></i> Technical Interview</button>
+      <button class="tab-btn" data-cat="hr"><i class="fas fa-user-tie"></i> HR Interview Prep</button>
+    </div>
+
+    <!-- Category Summary Cards -->
+    <div class="grid-4" id="categoryStatsGrid" style="margin-bottom: 2.5rem;">
+      <!-- Dynamically rendered -->
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="search-filter-box" style="padding: 1rem 1.5rem; margin-bottom: 2rem;">
+      <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <div class="search-input-group" style="flex: 1; min-width: 260px;">
+          <i class="fas fa-search"></i>
+          <input type="text" id="prepSearchInput" placeholder="Search revision topics (e.g. Time Speed Distance, OOPs, Deadlocks, STAR method)...">
+        </div>
+        <div>
+          <span id="prepTopicCount" style="font-weight: 600; color: var(--text-muted); font-size: 0.9rem;">Loading topics...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topics Grid -->
+    <div class="grid-3" id="prepNotesGrid">
+      <!-- Notes rendered by preparation.js -->
+    </div>
+  </div>
+
+  <!-- Note Details Reader Modal -->
+  <div class="modal-overlay" id="noteReaderModal">
+    <div class="modal-dialog lg">
+      <div class="modal-header">
+        <div>
+          <span id="modalNoteCategory" class="prep-tag"></span>
+          <h3 class="modal-title" id="modalNoteTitle"></h3>
+        </div>
+        <button class="modal-close" onclick="closeModal('noteReaderModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 2rem;">
+        <div style="margin-bottom: 1.75rem;">
+          <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-lightbulb"></i> Conceptual Overview</h4>
+          <div id="modalNoteExplanation" style="line-height: 1.8; font-size: 0.95rem; color: var(--text-main);"></div>
+        </div>
+
+        <div style="margin-bottom: 1.75rem;">
+          <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-list-check"></i> Important Concepts & Rules</h4>
+          <div id="modalNoteConcepts" style="background: var(--bg-surface); padding: 1.25rem; border-radius: var(--radius-md); font-family: monospace; white-space: pre-line; line-height: 1.7; font-size: 0.88rem;"></div>
+        </div>
+
+        <div style="margin-bottom: 1.75rem;">
+          <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-laptop-code"></i> Concrete Example Walkthrough</h4>
+          <div id="modalNoteExamples" style="background: #f8fafc; border-left: 4px solid var(--secondary); padding: 1rem 1.25rem; border-radius: var(--radius-sm); white-space: pre-line; font-size: 0.9rem; line-height: 1.7;"></div>
+        </div>
+
+        <div style="margin-bottom: 1.75rem;">
+          <h4 style="color: #ea580c; margin-bottom: 0.5rem;"><i class="fas fa-bullseye"></i> Top Interview Tips & Traps</h4>
+          <div id="modalNoteTips" style="background: #fffbeb; border-left: 4px solid var(--warning); padding: 1rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.9rem; line-height: 1.7;"></div>
+        </div>
+
+        <div>
+          <h4 style="color: var(--text-main); margin-bottom: 0.5rem;"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h4>
+          <div id="modalNoteFaqs" style="white-space: pre-line; font-size: 0.9rem; line-height: 1.7; color: var(--text-main);"></div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <div style="display: flex; gap: 0.5rem;">
+          <button id="modalCompleteBtn" class="btn btn-secondary btn-sm"><i class="far fa-check-circle"></i> Mark as Completed</button>
+          <button id="modalBookmarkBtn" class="btn btn-secondary btn-sm"><i class="far fa-bookmark"></i> Bookmark</button>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button id="modalPracticeBtn" class="btn btn-primary btn-sm"><i class="fas fa-play"></i> Practice MCQs for this Topic</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('noteReaderModal')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/preparation.js"></script>
+</body>
+</html>
+

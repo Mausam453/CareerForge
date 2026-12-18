@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Hiring Process & Exam Patterns | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link active">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <div style="background: var(--bg-surface); padding: 3rem 0 2rem; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Top Recruiter Hiring Guides</h1>
+      <p style="color: var(--text-muted);">Explore official campus recruitment processes, test syllabus, exam patterns, and eligibility criteria for 12+ industry leaders.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Search Bar -->
+    <div class="search-filter-box" style="margin-bottom: 2rem;">
+      <div class="search-input-group">
+        <i class="fas fa-search"></i>
+        <input type="text" id="companySearchInput" placeholder="Search companies by name (e.g. TCS, Infosys, Accenture, Wipro, Deloitte)...">
+      </div>
+    </div>
+
+    <!-- Company Grid -->
+    <div class="grid-4" id="companiesGrid">
+      <!-- Rendered by companies.js -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/companies.js"></script>
+</body>
+</html>
+

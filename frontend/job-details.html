@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Specification | CareerForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-cubes-stacked"></i> Career<span>Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html" class="nav-link active">Jobs</a></li>
+        <li><a href="preparation.html" class="nav-link">Preparation</a></li>
+        <li><a href="dsa.html" class="nav-link">DSA Sheet</a></li>
+        <li><a href="companies.html" class="nav-link">Companies</a></li>
+        <li><a href="practice.html" class="nav-link">Practice</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Job Header Banner -->
+  <div style="background: white; border-bottom: 1px solid var(--border-color); padding: 3rem 0;">
+    <div class="container" id="jobHeaderContainer">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+          <img id="jobCompanyLogo" src="" alt="" style="width: 72px; height: 72px; border-radius: var(--radius-md); border: 1px solid var(--border-color); object-fit: cover;">
+          <div>
+            <h1 id="jobTitle" style="font-size: 2rem; margin-bottom: 0.25rem;">Loading job details...</h1>
+            <p id="jobCompany" style="font-size: 1.1rem; color: var(--text-muted); font-weight: 500;"></p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button id="saveJobDetailsBtn" class="btn btn-secondary btn-icon" title="Save Job">
+            <i class="far fa-bookmark"></i>
+          </button>
+          <button id="applyHeaderBtn" class="btn btn-primary btn-lg">
+            Apply For Position <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Job Content Details -->
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+    <div style="display: grid; grid-template-columns: 2.5fr 1fr; gap: 2rem;">
+      <!-- Main Content Column -->
+      <div>
+        <!-- Quick Metadata Highlights -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.25rem;">
+            <div>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Package / Salary</p>
+              <h4 id="metaSalary" style="color: #047857; margin-top: 0.2rem;">-</h4>
+            </div>
+            <div>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Job Location</p>
+              <h4 id="metaLocation" style="margin-top: 0.2rem;">-</h4>
+            </div>
+            <div>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Work Mode</p>
+              <h4 id="metaWorkMode" style="margin-top: 0.2rem;">-</h4>
+            </div>
+            <div>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Experience Level</p>
+              <h4 id="metaExp" style="margin-top: 0.2rem;">-</h4>
+            </div>
+            <div>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Eligible Batch</p>
+              <h4 id="metaBatch" style="margin-top: 0.2rem;">-</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1rem;"><i class="fas fa-file-alt" style="color: var(--primary);"></i> Role Overview</h3>
+          <p id="jobDescriptionText" style="line-height: 1.8; color: var(--text-main);"></p>
+        </div>
+
+        <!-- Responsibilities -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1rem;"><i class="fas fa-tasks" style="color: var(--primary);"></i> Key Responsibilities</h3>
+          <p id="jobResponsibilitiesText" style="line-height: 1.8; color: var(--text-main);"></p>
+        </div>
+
+        <!-- Required Skills -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1rem;"><i class="fas fa-code" style="color: var(--primary);"></i> Technical & Soft Skills Required</h3>
+          <div id="jobSkillsList" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+        </div>
+
+        <!-- Selection Process -->
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;"><i class="fas fa-sitemap" style="color: var(--primary);"></i> Typical Selection Process</h3>
+          <ol style="margin-left: 1.5rem; line-height: 1.8; color: var(--text-main);">
+            <li><strong>Online Assessment:</strong> Aptitude (Quant, Logical, Verbal) & Coding Challenge.</li>
+            <li><strong>Technical Round 1:</strong> Data Structures, Algorithms, Core Java & Database Queries.</li>
+            <li><strong>Technical Round 2 / Managerial:</strong> Academic Projects, System Design basics & Problem Solving.</li>
+            <li><strong>HR Interview:</strong> Behavioral fitment, communication, and document verification.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar Action Card -->
+      <div>
+        <div class="card" style="position: sticky; top: 90px;">
+          <h3 style="margin-bottom: 1rem;">Application Summary</h3>
+          <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-bottom: 1rem;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">Application Deadline</p>
+            <h4 id="metaDeadline" style="color: var(--danger);">-</h4>
+          </div>
+
+          <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-bottom: 1.5rem;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">Application Status</p>
+            <div id="appStatusContainer">
+              <span class="badge badge-neutral">Not Applied Yet</span>
+            </div>
+          </div>
+
+          <button id="applySidebarBtn" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">
+            <i class="fas fa-paper-plane"></i> Apply Now
+          </button>
+          <a href="jobs.html" class="btn btn-secondary btn-sm" style="width: 100%;">
+            <i class="fas fa-arrow-left"></i> Back to Jobs
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apply Modal Reuse -->
+  <div class="modal-overlay" id="applyJobModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Submit Application</h3>
+        <button class="modal-close" onclick="closeModal('applyJobModal')">&times;</button>
+      </div>
+      <form id="applyJobForm">
+        <input type="hidden" id="applyJobId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Resume URL (Google Drive, LinkedIn, Portfolio) *</label>
+            <input type="url" id="applyResumeLink" class="form-control" required placeholder="https://drive.google.com/file/d/...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cover Note / Candidate Remarks</label>
+            <textarea id="applyCoverNote" class="form-control" rows="4" placeholder="Mention your primary projects, academic CGPA, and why you are excited about this team..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('applyJobModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="confirmAppBtn">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 CareerForge Platform. Built with Java, MySQL, and Modern Web Standards.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/job-details.js"></script>
+</body>
+</html>
+
